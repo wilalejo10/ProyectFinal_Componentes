@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.example.stylesync.R
 import com.example.stylesync.ui.components.AppTextField
 import com.example.stylesync.ui.components.AppTopBar
+import com.example.stylesync.ui.components.ErrorMessage
 import com.example.stylesync.ui.components.PrimaryButton
 
 @Composable
@@ -37,6 +38,7 @@ fun ForgotPasswordScreen(viewModel: AuthViewModel, onBack: () -> Unit) {
                 keyboardType = KeyboardType.Email,
                 imeAction = ImeAction.Done
             )
+            viewModel.formError?.let { ErrorMessage(stringResource(it)) }
             viewModel.infoMessage?.let {
                 Text(stringResource(it), color = MaterialTheme.colorScheme.primary)
             }

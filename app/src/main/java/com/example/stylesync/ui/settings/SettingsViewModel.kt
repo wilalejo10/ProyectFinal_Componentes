@@ -17,6 +17,8 @@ class SettingsViewModel(private val session: SessionManager) : ViewModel() {
         private set
     var reminderMinute by mutableStateOf(session.reminderMinute)
         private set
+    var language by mutableStateOf(session.language)
+        private set
 
     fun onNotificationsChanged(enabled: Boolean) {
         notificationsEnabled = enabled
@@ -28,6 +30,11 @@ class SettingsViewModel(private val session: SessionManager) : ViewModel() {
         reminderMinute = minute
         session.reminderHour = hour
         session.reminderMinute = minute
+    }
+
+    fun onLanguageChanged(languageCode: String) {
+        language = languageCode
+        session.language = languageCode
     }
 
     fun logout() = session.logout()

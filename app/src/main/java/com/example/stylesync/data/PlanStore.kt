@@ -8,6 +8,7 @@ import com.example.stylesync.data.repository.PlanRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import java.util.Locale
 
 object PlanStore {
     var selectedDay: DayPlan? = null
@@ -31,6 +32,18 @@ object PlanStore {
 
         val date = _week.value.firstOrNull { sameDay(it, day) }?.date.orEmpty()
         if (date.isNotBlank()) PlanRepository.persist(date, outfit)
+    }
+
+    fun refreshDayLabels(locale: Locale = Locale.getDefault()) {
+        val localizedDays = WeekCalendar.currentWeek(locale = locale)
+        _week.update { current ->
+            localizedDays.map { localized ->
+                val previous = current.firstOrNull { sameDay(it, localized) }
+                if (previous != null) {
+                    localized.copy(occasion = previous.occasion, outfit = previous.outfit)
+                } else localized
+            }
+        }
     }
 
     fun replaceWeek(loaded: List<DayPlan>) {

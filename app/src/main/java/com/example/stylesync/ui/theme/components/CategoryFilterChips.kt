@@ -8,7 +8,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.stylesync.R
 
 @Composable
 fun CategoryFilterChips(
@@ -20,14 +22,14 @@ fun CategoryFilterChips(
         FilterChip(
             selected = selectedCategory == null,
             onClick = { onCategorySelected(null) },
-            label = { Text("Todos") },
+            label = { Text(stringResource(R.string.category_all)) },
             modifier = Modifier.padding(end = 4.dp)
         )
         categories.forEach { category ->
             FilterChip(
                 selected = selectedCategory == category,
                 onClick = { onCategorySelected(category) },
-                label = { Text(category) },
+                label = { Text(categoryDisplayName(category)) },
                 modifier = Modifier.padding(end = 4.dp)
             )
         }

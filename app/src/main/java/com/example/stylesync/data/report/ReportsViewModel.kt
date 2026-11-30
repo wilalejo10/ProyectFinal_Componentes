@@ -9,6 +9,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.stylesync.R
+import com.example.stylesync.data.local.AppLocale
+import com.example.stylesync.data.local.SessionManager
 import com.example.stylesync.data.local.entity.GarmentEntity
 import com.example.stylesync.data.report.ReportFiles
 import com.example.stylesync.data.report.ReportGenerator
@@ -30,6 +32,7 @@ sealed interface ReportState {
 
 class ReportsViewModel(
     private val appContext: Context,
+    private val session: SessionManager,
     private val repo: GarmentRepository
 ) : ViewModel() {
 
@@ -38,14 +41,24 @@ class ReportsViewModel(
 
     fun exportInventoryCsv() =
         export("inventario_${today()}.csv", "text/csv") {
-            ReportGenerator.inventoryCsv(repo.getAll()).toByteArray(Charsets.UTF_8)
+            val localizedContext = AppLocale.wrap(appContext, session.language)
+            ReportGenerator.inventoryCsv(
+                repo.getAll(),
+                localizedContext.resources.configuration.locales[0].language
+            ).toByteArray(Charsets.UTF_8)
         }
 
-    /** week = lista de (nombre del dia, prendas de ese dia), 7 elementos. */
     fun exportWeeklyPdf(week: List<Pair<String, List<GarmentEntity>>>) =
         export("outfit_semanal_${today()}.pdf", "application/pdf") {
+            val localizedContext = AppLocale.wrap(appContext, session.language)
             ByteArrayOutputStream().also {
-                ReportGenerator.weeklyPdf(it, "Outfit semanal", week)
+                ReportGenerator.weeklyPdf(
+                    it,
+                    localizedContext.getString(R.string.report_weekly_title),
+                    week,
+                    localizedContext.getString(R.string.report_no_garments_day),
+                    localizedContext.resources.configuration.locales[0].language
+                )
             }.toByteArray()
         }
 

@@ -59,12 +59,21 @@ fun LoginScreen(
             imeAction = ImeAction.Done
         )
         viewModel.formError?.let { ErrorMessage(stringResource(it)) }
+        viewModel.infoMessage?.let {
+            Text(stringResource(it), color = MaterialTheme.colorScheme.primary)
+        }
 
         PrimaryButton(
             text = stringResource(R.string.auth_login_button),
             onClick = { viewModel.login(onLoggedIn) },
             loading = viewModel.loading
         )
+        if (viewModel.canResendVerification) {
+            TextButton(
+                onClick = viewModel::resendVerification,
+                enabled = !viewModel.loading
+            ) { Text(stringResource(R.string.auth_resend_verification)) }
+        }
         TextButton(onClick = onForgot) { Text(stringResource(R.string.auth_forgot_link)) }
         TextButton(onClick = onRegister) { Text(stringResource(R.string.auth_no_account)) }
     }

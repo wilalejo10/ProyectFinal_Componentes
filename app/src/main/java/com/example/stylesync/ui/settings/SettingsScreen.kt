@@ -1,6 +1,9 @@
 package com.example.stylesync.ui.settings
 
+import android.app.Activity
 import android.app.TimePickerDialog
+import android.content.Context
+import android.content.ContextWrapper
 import android.text.format.DateFormat
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,10 +13,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +42,13 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
     val time = "%02d:%02d".format(viewModel.reminderHour, viewModel.reminderMinute)
+    val selectedLanguageLabel = when (viewModel.language) {
+        "es" -> stringResource(R.string.language_spanish)
+        "en" -> stringResource(R.string.language_english)
+        else -> stringResource(R.string.language_system)
+    }
 
     Column(
         modifier = modifier
@@ -74,7 +86,8 @@ fun SettingsScreen(
                         DateFormat.is24HourFormat(context)
                     ).show()
                 },
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 stringResource(R.string.settings_reminder_time),
@@ -84,11 +97,72 @@ fun SettingsScreen(
             Text(time, style = MaterialTheme.typography.titleMedium)
         }
 
+        HorizontalDivider()
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { showLanguageDialog = true }
+                .padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(stringResource(R.string.settings_language))
+            Text(
+                selectedLanguageLabel,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
+
         Spacer(modifier = Modifier.weight(1f))
 
         PrimaryButton(
             text = stringResource(R.string.settings_logout),
             onClick = { showLogoutDialog = true }
+        )
+    }
+
+    if (showLanguageDialog) {
+        AlertDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            title = { Text(stringResource(R.string.settings_language_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    LanguageOption(
+                        label = stringResource(R.string.language_system),
+                        selected = viewModel.language == "system",
+                        onClick = {
+                            viewModel.onLanguageChanged("system")
+                            showLanguageDialog = false
+                            context.findActivity()?.recreate()
+                        }
+                    )
+                    LanguageOption(
+                        label = stringResource(R.string.language_spanish),
+                        selected = viewModel.language == "es",
+                        onClick = {
+                            viewModel.onLanguageChanged("es")
+                            showLanguageDialog = false
+                            context.findActivity()?.recreate()
+                        }
+                    )
+                    LanguageOption(
+                        label = stringResource(R.string.language_english),
+                        selected = viewModel.language == "en",
+                        onClick = {
+                            viewModel.onLanguageChanged("en")
+                            showLanguageDialog = false
+                            context.findActivity()?.recreate()
+                        }
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLanguageDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
         )
     }
 
@@ -103,4 +177,28 @@ fun SettingsScreen(
         },
         onDismiss = { showLogoutDialog = false }
     )
+}
+
+@Composable
+private fun LanguageOption(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(selected = selected, onClick = onClick)
+        Text(label)
+    }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

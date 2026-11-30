@@ -13,6 +13,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.stylesync.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -21,6 +23,7 @@ fun CategoryDropdown(
     onCategorySelected: (String) -> Unit
 ) {
     val categories = listOf("Top", "Bottom", "Calzado", "Accesorio")
+    val selectedLabel = categoryDisplayName(selectedCategory)
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
@@ -28,10 +31,10 @@ fun CategoryDropdown(
         onExpandedChange = { expanded = it }
     ) {
         OutlinedTextField(
-            value = selectedCategory,
+            value = selectedLabel,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Categoría") },
+            label = { Text(stringResource(R.string.category_label)) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             modifier = Modifier
                 .menuAnchor()
@@ -41,11 +44,11 @@ fun CategoryDropdown(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            categories.forEach { category ->
+            categories.forEach { categoryValue ->
                 DropdownMenuItem(
-                    text = { Text(text = category) },
+                    text = { Text(text = categoryDisplayName(categoryValue)) },
                     onClick = {
-                        onCategorySelected(category)
+                        onCategorySelected(categoryValue)
                         expanded = false
                     }
                 )

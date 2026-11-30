@@ -7,6 +7,15 @@
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_retry">Retry</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="category_all">All</string>
+    <string name="category_label">Category</string>
+    <string name="category_top">Top</string>
+    <string name="category_bottom">Bottom</string>
+    <string name="category_shoes">Footwear</string>
+    <string name="category_accessory">Accessory</string>
+    <string name="report_no_garments_day">No garments assigned</string>
+    <string name="palette_animation_label">Palette color animation</string>
 
     <!-- Bottom navigation / titles -->
     <string name="nav_home">Home</string>
@@ -15,7 +24,7 @@
     <string name="nav_reports">Reports</string>
     <string name="nav_settings">Settings</string>
 
-    <!-- Auth -->
+    <!-- Authentication -->
     <string name="auth_login_title">Welcome back</string>
     <string name="auth_register_title">Create your account</string>
     <string name="auth_forgot_title">Recover password</string>
@@ -33,12 +42,19 @@
     <string name="auth_no_account">Don\'t have an account? Sign up</string>
     <string name="auth_have_account">Already have an account? Log in</string>
     <string name="auth_recovery_sent">If the account exists, we sent a recovery email.</string>
+    <string name="auth_verification_sent">We sent a verification link to your email. Verify it before signing in.</string>
+    <string name="auth_resend_verification">Resend verification email</string>
+    <string name="auth_verification_resent">A new verification email has been sent.</string>
     <string name="auth_error_email_invalid">Enter a valid email</string>
     <string name="auth_error_password_short">Password must be at least 6 characters</string>
     <string name="auth_error_password_mismatch">Passwords don\'t match</string>
     <string name="auth_error_name_empty">Enter your name</string>
     <string name="auth_error_credentials">Wrong email or password</string>
     <string name="auth_error_email_taken">That email is already registered</string>
+    <string name="auth_error_email_not_verified">Your email is not verified yet. Check your inbox or resend the link.</string>
+    <string name="auth_error_provider_disabled">Email/password sign-in is disabled in Firebase. Enable it in Authentication settings.</string>
+    <string name="auth_error_network">Connection problem. Check your internet and try again.</string>
+    <string name="auth_error_generic">We couldn\'t complete the request. Please try again.</string>
 
     <!-- Camera / permissions / picker -->
     <string name="camera_title">Camera</string>
@@ -58,6 +74,11 @@
     <string name="settings_account">Account</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_reminder_time">Reminder time</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_title">Choose language</string>
+    <string name="language_system">Use device language</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
     <string name="settings_logout">Log out</string>
     <string name="settings_logout_confirm">Do you want to log out?</string>
 
@@ -74,15 +95,23 @@
     <string name="garment_change_photo">Change photo</string>
     <string name="garment_save">Save garment</string>
     <string name="garment_error_name">Name can\'t be empty</string>
-    <string name="report_success">Reporte guardado en Descargas: %1$s</string>
-    <string name="report_error">No se pudo generar el reporte. Intenta de nuevo.</string>
-    <string name="report_open">Abrir</string>
-    <string name="report_share">Compartir</string>
-    <string name="report_no_app">No hay una app para abrir este archivo</string>
-    <string name="report_generating">Generando reporte…</string>
-    <string name="reports_title">Reportes</string>
-    <string name="reports_weekly_pdf">PDF del outfit semanal</string>
-    <string name="reports_inventory_csv">CSV del inventario</string>
+    <string name="garment_error_save">Could not save the garment. Try again.</string>
+
+    <!-- Reports -->
+    <string name="report_success">Report saved in Downloads: %1$s</string>
+    <string name="report_error">Could not generate the report. Try again.</string>
+    <string name="report_open">Open</string>
+    <string name="report_share">Share</string>
+    <string name="report_no_app">There is no app available to open this file</string>
+    <string name="report_generating">Generating report…</string>
+    <string name="reports_title">Reports</string>
+    <string name="reports_weekly_pdf">Weekly outfit PDF</string>
+    <string name="reports_inventory_csv">Inventory CSV</string>
+    <string name="report_empty_inventory">You have no garments yet. Add some to export the inventory.</string>
+    <string name="report_empty_week">No outfits planned this week yet. Plan at least one day first.</string>
+    <string name="report_weekly_title">Weekly outfit</string>
+
+    <!-- Garment details and closet states -->
     <string name="detail_category">Category: %1$s</string>
     <string name="detail_color">Color:</string>
     <string name="detail_edit">Edit</string>
@@ -96,8 +125,4 @@
     <string name="closet_filter_empty_message">Try another category or add a new garment.</string>
     <string name="closet_sync_error">Could not sync. Showing saved garments.</string>
     <string name="closet_retry">Retry</string>
-    <string name="garment_error_save">Could not save the garment. Try again.</string>
-    <string name="report_empty_inventory">You have no garments yet. Add some to export the inventory.</string>
-    <string name="report_empty_week">No outfits planned this week yet. Plan at least one day first.</string>
-    <string name="report_weekly_title">Weekly outfit</string>
-      </resources>
+</resources>

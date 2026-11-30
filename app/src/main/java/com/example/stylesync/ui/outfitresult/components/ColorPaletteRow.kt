@@ -21,8 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.stylesync.R
 import kotlinx.coroutines.delay
 
 @Composable
@@ -40,7 +42,7 @@ fun ColorPaletteRow(
             val scale by animateFloatAsState(
                 targetValue = if (visible) 1f else 0f,
                 animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                label = "paletteScale"
+                label = stringResource(R.string.palette_animation_label)
             )
             Box(
                 modifier = Modifier

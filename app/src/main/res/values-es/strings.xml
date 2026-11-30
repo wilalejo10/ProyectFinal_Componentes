@@ -1,20 +1,128 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="detail_category">Categor\u00EDa: %1$s</string>
+    <string name="app_name">StyleSync</string>
+    <string name="splash_tagline">Tu armario, siempre en sintonía</string>
+    <string name="generic_error">Algo salió mal</string>
+
+    <!-- Acciones -->
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="category_all">Todos</string>
+    <string name="category_label">Categoría</string>
+    <string name="category_top">Parte superior</string>
+    <string name="category_bottom">Parte inferior</string>
+    <string name="category_shoes">Calzado</string>
+    <string name="category_accessory">Accesorio</string>
+    <string name="report_no_garments_day">Sin prendas asignadas</string>
+    <string name="palette_animation_label">Animación de colores de la paleta</string>
+
+    <!-- Navegación inferior / títulos -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_closet">Armario</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_reports">Reportes</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Autenticación -->
+    <string name="auth_login_title">Bienvenido de nuevo</string>
+    <string name="auth_register_title">Crea tu cuenta</string>
+    <string name="auth_forgot_title">Recuperar contraseña</string>
+    <string name="auth_forgot_hint">Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.</string>
+    <string name="auth_name">Nombre</string>
+    <string name="auth_email">Correo electrónico</string>
+    <string name="auth_password">Contraseña</string>
+    <string name="auth_confirm_password">Confirmar contraseña</string>
+    <string name="auth_show_password">Mostrar contraseña</string>
+    <string name="auth_hide_password">Ocultar contraseña</string>
+    <string name="auth_login_button">Iniciar sesión</string>
+    <string name="auth_register_button">Crear cuenta</string>
+    <string name="auth_send_link">Enviar enlace</string>
+    <string name="auth_forgot_link">¿Olvidaste tu contraseña?</string>
+    <string name="auth_no_account">¿No tienes una cuenta? Regístrate</string>
+    <string name="auth_have_account">¿Ya tienes una cuenta? Inicia sesión</string>
+    <string name="auth_recovery_sent">Si la cuenta existe, enviamos un correo de recuperación.</string>
+    <string name="auth_verification_sent">Enviamos un enlace de verificación a tu correo. Verifícalo antes de iniciar sesión.</string>
+    <string name="auth_resend_verification">Reenviar correo de verificación</string>
+    <string name="auth_verification_resent">Se ha enviado un nuevo correo de verificación.</string>
+    <string name="auth_error_email_invalid">Ingresa un correo válido</string>
+    <string name="auth_error_password_short">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="auth_error_password_mismatch">Las contraseñas no coinciden</string>
+    <string name="auth_error_name_empty">Ingresa tu nombre</string>
+    <string name="auth_error_credentials">Correo o contraseña incorrectos</string>
+    <string name="auth_error_email_taken">Este correo ya está registrado</string>
+    <string name="auth_error_email_not_verified">Tu correo aún no está verificado. Revisa tu bandeja de entrada o reenvía el enlace.</string>
+    <string name="auth_error_provider_disabled">El acceso con correo y contraseña está desactivado en Firebase. Actívalo en la configuración de Authentication.</string>
+    <string name="auth_error_network">Problema de conexión. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="auth_error_generic">No pudimos completar la solicitud. Inténtalo de nuevo.</string>
+
+    <!-- Cámara / permisos / selector -->
+    <string name="camera_title">Cámara</string>
+    <string name="camera_take_photo">Tomar foto</string>
+    <string name="camera_gallery">Galería</string>
+    <string name="camera_error">No se pudo tomar la foto</string>
+    <string name="permission_camera_title">Se necesita permiso para la cámara</string>
+    <string name="permission_camera_message">StyleSync usa la cámara para fotografiar tus prendas.</string>
+    <string name="permission_grant">Permitir</string>
+    <string name="permission_open_settings">Abrir ajustes</string>
+    <string name="picker_title">Agregar una foto</string>
+    <string name="picker_camera">Tomar una foto</string>
+    <string name="picker_gallery">Elegir de la galería</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_account">Cuenta</string>
+    <string name="settings_notifications">Notificaciones</string>
+    <string name="settings_reminder_time">Hora del recordatorio</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_title">Seleccionar idioma</string>
+    <string name="language_system">Usar idioma del dispositivo</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
+    <string name="settings_logout">Cerrar sesión</string>
+    <string name="settings_logout_confirm">¿Deseas cerrar sesión?</string>
+
+    <!-- Armario / formulario de prendas -->
+    <string name="closet_add">Agregar prenda</string>
+    <string name="closet_empty_title">Tu armario está vacío</string>
+    <string name="closet_empty_message">Agrega tu primera prenda con una foto.</string>
+    <string name="garment_detail_title">Prenda</string>
+    <string name="garment_form_title_new">Nueva prenda</string>
+    <string name="garment_form_title_edit">Editar prenda</string>
+    <string name="garment_name">Nombre de la prenda</string>
+    <string name="garment_color">Color</string>
+    <string name="garment_add_photo">Agregar foto</string>
+    <string name="garment_change_photo">Cambiar foto</string>
+    <string name="garment_save">Guardar prenda</string>
+    <string name="garment_error_name">El nombre no puede estar vacío</string>
+    <string name="garment_error_save">No se pudo guardar la prenda. Inténtalo de nuevo.</string>
+
+    <!-- Reportes -->
+    <string name="report_success">Reporte guardado en Descargas: %1$s</string>
+    <string name="report_error">No se pudo generar el reporte. Inténtalo de nuevo.</string>
+    <string name="report_open">Abrir</string>
+    <string name="report_share">Compartir</string>
+    <string name="report_no_app">No hay una aplicación disponible para abrir este archivo</string>
+    <string name="report_generating">Generando reporte…</string>
+    <string name="reports_title">Reportes</string>
+    <string name="reports_weekly_pdf">PDF del outfit semanal</string>
+    <string name="reports_inventory_csv">CSV del inventario</string>
+    <string name="report_empty_inventory">Aún no tienes prendas. Agrega algunas para exportar el inventario.</string>
+    <string name="report_empty_week">Aún no hay outfits planeados esta semana. Planea al menos un día.</string>
+    <string name="report_weekly_title">Outfit semanal</string>
+
+    <!-- Detalle de prendas y estados del armario -->
+    <string name="detail_category">Categoría: %1$s</string>
     <string name="detail_color">Color:</string>
     <string name="detail_edit">Editar</string>
     <string name="detail_delete">Eliminar</string>
     <string name="detail_delete_title">Eliminar prenda</string>
-    <string name="detail_delete_message">\u00BFEst\u00E1s seguro de que deseas eliminar esta prenda? Esta acci\u00F3n no se puede deshacer.</string>
+    <string name="detail_delete_message">¿Estás seguro de que deseas eliminar esta prenda? Esta acción no se puede deshacer.</string>
     <string name="detail_not_found_title">Prenda no encontrada</string>
     <string name="detail_not_found_message">Esta prenda ya no existe.</string>
     <string name="detail_back">Volver</string>
-    <string name="closet_filter_empty_title">No hay prendas en esta categor\u00EDa</string>
-    <string name="closet_filter_empty_message">Prueba otra categor\u00EDa o agrega una prenda nueva.</string>
+    <string name="closet_filter_empty_title">No hay prendas en esta categoría</string>
+    <string name="closet_filter_empty_message">Prueba otra categoría o agrega una prenda nueva.</string>
     <string name="closet_sync_error">No se pudo sincronizar. Se muestran las prendas guardadas.</string>
     <string name="closet_retry">Reintentar</string>
-    <string name="garment_error_save">No se pudo guardar la prenda. Intenta de nuevo.</string>
-    <string name="report_empty_inventory">A\u00FAn no tienes prendas. Agrega algunas para exportar el inventario.</string>
-    <string name="report_empty_week">A\u00FAn no hay outfits planeados esta semana. Planea al menos un d\u00EDa.</string>
-    <string name="report_weekly_title">Outfit semanal</string>
 </resources>

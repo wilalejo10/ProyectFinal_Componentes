@@ -22,6 +22,7 @@ import com.example.stylesync.R
 import com.example.stylesync.data.model.Occasion
 import com.example.stylesync.data.model.SampleData
 import com.example.stylesync.ui.planday.components.OccasionSelector
+import com.example.stylesync.ui.theme.components.categoryDisplayName
 
 @Composable
 fun PlanDayScreen(
@@ -71,7 +72,7 @@ fun PlanDayScreen(
                     checked = garment.id in uiState.selectedGarmentIds,
                     onCheckedChange = { onGarmentToggled(garment.id) }
                 )
-                Text("${garment.category}: ${garment.name}")
+                Text("${categoryDisplayName(garment.category)}: ${garment.name}")
             }
         }
         if (uiState.garmentsError) {

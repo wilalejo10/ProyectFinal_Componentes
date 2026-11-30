@@ -11,19 +11,21 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.stylesync.R
 
 @Composable
 fun ReportsScreen() {
     Column(modifier = Modifier.padding(16.dp).fillMaxSize(), verticalArrangement = Arrangement.Center) {
-        Text("Reportes (Datos Fake Entrega 1)")
+        Text(stringResource(R.string.reports_title))
         Spacer(modifier = Modifier.height(16.dp))
         Button(onClick = { /* Lógica simulada de descarga PDF */ }, modifier = Modifier.fillMaxWidth()) {
-            Text("Descargar PDF Semanal")
+            Text(stringResource(R.string.reports_weekly_pdf))
         }
         Spacer(modifier = Modifier.height(8.dp))
         Button(onClick = { /* Lógica simulada de descarga CSV */ }, modifier = Modifier.fillMaxWidth()) {
-            Text("Descargar CSV Inventario")
+            Text(stringResource(R.string.reports_inventory_csv))
         }
     }
 }

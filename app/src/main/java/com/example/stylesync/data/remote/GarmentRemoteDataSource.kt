@@ -19,15 +19,13 @@ data class RemoteGarment(
 )
 
 class GarmentRemoteDataSource {
-    // lazy: si Storage no esta habilitado, la app no se cae al arrancar
     private val auth by lazy { FirebaseAuth.getInstance() }
     private val db by lazy { FirebaseFirestore.getInstance() }
     private val storage by lazy { FirebaseStorage.getInstance() }
 
     private suspend fun uid(): String =
-        auth.currentUser?.uid
-            ?: auth.signInAnonymously().await().user?.uid
-            ?: error("Sin sesion en Firebase")
+        auth.currentUser?.takeIf { it.isEmailVerified }?.uid
+            ?: error("Se requiere una cuenta con correo verificado")
 
     private suspend fun col() =
         db.collection("users").document(uid()).collection("garments")

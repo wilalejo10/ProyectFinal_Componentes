@@ -29,6 +29,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.stylesync.R
+import com.example.stylesync.auth.AuthRepository
 import com.example.stylesync.data.PlanStore
 import com.example.stylesync.data.local.AppDatabase
 import com.example.stylesync.data.local.SessionManager
@@ -66,16 +67,17 @@ import com.example.stylesync.data.repository.PlanRepository
 
 @Composable
 fun StyleSyncApp() {
-    val context = LocalContext.current.applicationContext
-    val session = remember { SessionManager(context) }
+    val appContext = LocalContext.current.applicationContext
+    val session = remember { SessionManager(appContext) }
     val factory = remember {
-        val dao = AppDatabase.getDatabase(context).garmentDao()
+        val dao = AppDatabase.getDatabase(appContext).garmentDao()
         val garmentRepository = GarmentRepository(dao, GarmentRemoteDataSource())
         PlanRepository.attach(garmentRepository)
         AppViewModelFactory(
             dao = dao,
             session = session,
-            appContext = context,
+            authRepository = AuthRepository(),
+            appContext = appContext,
             repository = garmentRepository
         )
     }
@@ -130,11 +132,6 @@ fun StyleSyncApp() {
                 val vm: AuthViewModel = viewModel(factory = factory)
                 RegisterScreen(
                     viewModel = vm,
-                    onRegistered = {
-                        navController.navigate(Routes.HOME) {
-                            popUpTo(Routes.LOGIN) { inclusive = true }
-                        }
-                    },
                     onBack = { navController.popBackStack() }
                 )
             }

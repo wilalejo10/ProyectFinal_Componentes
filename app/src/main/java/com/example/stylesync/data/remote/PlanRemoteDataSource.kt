@@ -22,9 +22,8 @@ class PlanRemoteDataSource {
     private val db by lazy { FirebaseFirestore.getInstance() }
 
     private suspend fun uid(): String =
-        auth.currentUser?.uid
-            ?: auth.signInAnonymously().await().user?.uid
-            ?: error("Sin sesion en Firebase")
+        auth.currentUser?.takeIf { it.isEmailVerified }?.uid
+            ?: error("Se requiere una cuenta con correo verificado")
 
     suspend fun saveDay(
         date: String,
@@ -50,8 +49,6 @@ class PlanRemoteDataSource {
             .set(dayRef, mapOf("date" to date, "occasion" to occasion, "outfitId" to outfitId))
             .commit()
     }
-
-    /** Trae los días de [firstDate] a [lastDate] y los outfits que usan. */
     suspend fun fetchWeek(firstDate: String, lastDate: String): RemoteWeek = withTimeout(TIMEOUT_MS) {
         val userDoc = db.collection("users").document(uid())
 

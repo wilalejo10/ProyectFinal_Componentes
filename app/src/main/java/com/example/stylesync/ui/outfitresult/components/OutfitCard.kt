@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.example.stylesync.R
 import com.example.stylesync.data.model.Outfit
 import com.example.stylesync.data.model.SampleData
+import com.example.stylesync.ui.theme.components.categoryDisplayName
 
 @Composable
 fun OutfitCard(
@@ -58,7 +59,7 @@ fun OutfitCard(
                                 .clip(CircleShape)
                                 .background(hexToColor(garment.colorHex))
                         )
-                        Text("${garment.category}: ${garment.name}")
+                        Text("${categoryDisplayName(garment.category)}: ${garment.name}")
                     }
                 }
                 Text(

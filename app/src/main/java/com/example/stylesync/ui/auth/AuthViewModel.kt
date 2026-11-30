@@ -8,12 +8,21 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.stylesync.R
+import com.example.stylesync.auth.AuthRepository
 import com.example.stylesync.data.local.SessionManager
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuthException
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Un mismo ViewModel sirve a Login, Registro y Recuperar (cada pantalla tiene su propia instancia). */
-class AuthViewModel(private val session: SessionManager) : ViewModel() {
+class AuthViewModel(
+    private val authRepository: AuthRepository
+) : ViewModel() {
 
     var name by mutableStateOf("")
     var email by mutableStateOf("")
@@ -29,52 +38,144 @@ class AuthViewModel(private val session: SessionManager) : ViewModel() {
     var confirmError by mutableStateOf<Int?>(null)
     var formError by mutableStateOf<Int?>(null)
     var infoMessage by mutableStateOf<Int?>(null)
+    var canResendVerification by mutableStateOf(false)
+        private set
 
     private fun clearErrors() {
-        nameError = null; emailError = null; passwordError = null
-        confirmError = null; formError = null; infoMessage = null
+        nameError = null
+        emailError = null
+        passwordError = null
+        confirmError = null
+        formError = null
+        infoMessage = null
     }
 
     private fun validEmail() = Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()
 
     fun login(onSuccess: () -> Unit) {
         clearErrors()
-        var ok = true
-        if (!validEmail()) { emailError = R.string.auth_error_email_invalid; ok = false }
-        if (password.length < 6) { passwordError = R.string.auth_error_password_short; ok = false }
-        if (!ok) return
+        canResendVerification = false
+        var valid = true
+        if (!validEmail()) {
+            emailError = R.string.auth_error_email_invalid
+            valid = false
+        }
+        if (password.length < 6) {
+            passwordError = R.string.auth_error_password_short
+            valid = false
+        }
+        if (!valid) return
+
         viewModelScope.launch {
             loading = true
-            delay(700) // simula la llamada de red
-            if (session.login(email, password)) onSuccess() else formError = R.string.auth_error_credentials
-            loading = false
+            try {
+                val verified = authRepository.login(email, password)
+                if (verified) {
+                    onSuccess()
+                } else {
+                    canResendVerification = true
+                    formError = R.string.auth_error_email_not_verified
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                formError = mapAuthError(error)
+            } finally {
+                loading = false
+            }
         }
     }
 
-    fun register(onSuccess: () -> Unit) {
+    fun register() {
         clearErrors()
-        var ok = true
-        if (name.isBlank()) { nameError = R.string.auth_error_name_empty; ok = false }
-        if (!validEmail()) { emailError = R.string.auth_error_email_invalid; ok = false }
-        if (password.length < 6) { passwordError = R.string.auth_error_password_short; ok = false }
-        if (confirmPassword != password) { confirmError = R.string.auth_error_password_mismatch; ok = false }
-        if (!ok) return
+        var valid = true
+        if (name.isBlank()) {
+            nameError = R.string.auth_error_name_empty
+            valid = false
+        }
+        if (!validEmail()) {
+            emailError = R.string.auth_error_email_invalid
+            valid = false
+        }
+        if (password.length < 6) {
+            passwordError = R.string.auth_error_password_short
+            valid = false
+        }
+        if (confirmPassword != password) {
+            confirmError = R.string.auth_error_password_mismatch
+            valid = false
+        }
+        if (!valid) return
+
         viewModelScope.launch {
             loading = true
-            delay(700)
-            if (session.register(name, email, password)) onSuccess() else emailError = R.string.auth_error_email_taken
-            loading = false
+            try {
+                authRepository.register(name, email, password)
+                password = ""
+                confirmPassword = ""
+                infoMessage = R.string.auth_verification_sent
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                formError = mapAuthError(error)
+            } finally {
+                loading = false
+            }
+        }
+    }
+
+    fun resendVerification() {
+        clearErrors()
+        viewModelScope.launch {
+            loading = true
+            try {
+                authRepository.resendVerificationEmail()
+                infoMessage = R.string.auth_verification_resent
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                formError = mapAuthError(error)
+            } finally {
+                loading = false
+            }
         }
     }
 
     fun sendRecovery() {
         clearErrors()
-        if (!validEmail()) { emailError = R.string.auth_error_email_invalid; return }
+        if (!validEmail()) {
+            emailError = R.string.auth_error_email_invalid
+            return
+        }
         viewModelScope.launch {
             loading = true
-            delay(700)
-            loading = false
-            infoMessage = R.string.auth_recovery_sent // el envío real llega con Firebase en la Entrega 2
+            try {
+                authRepository.sendPasswordResetEmail(email)
+                infoMessage = R.string.auth_recovery_sent
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: FirebaseAuthInvalidUserException) {
+                // Evita revelar si una dirección está registrada o no.
+                infoMessage = R.string.auth_recovery_sent
+            } catch (error: Exception) {
+                formError = mapAuthError(error)
+            } finally {
+                loading = false
+            }
         }
+    }
+
+    private fun mapAuthError(error: Exception): Int = when (error) {
+        is FirebaseAuthWeakPasswordException -> R.string.auth_error_password_short
+        is FirebaseAuthUserCollisionException -> R.string.auth_error_email_taken
+        is FirebaseAuthInvalidCredentialsException,
+        is FirebaseAuthInvalidUserException -> R.string.auth_error_credentials
+        is FirebaseNetworkException -> R.string.auth_error_network
+        is FirebaseAuthException -> when (error.errorCode) {
+            "ERROR_OPERATION_NOT_ALLOWED" -> R.string.auth_error_provider_disabled
+            "ERROR_TOO_MANY_REQUESTS" -> R.string.auth_error_network
+            else -> R.string.auth_error_generic
+        }
+        else -> R.string.auth_error_generic
     }
 }
