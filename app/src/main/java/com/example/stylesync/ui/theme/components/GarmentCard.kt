@@ -37,7 +37,7 @@ fun GarmentCard(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(text = garmentName, style = MaterialTheme.typography.titleMedium)
-            Text(text = category, style = MaterialTheme.typography.bodySmall)
+            Text(text = categoryDisplayName(category), style = MaterialTheme.typography.bodySmall)
             Spacer(modifier = Modifier.height(4.dp))
             ColorChip(colorHex = colorHex)
         }
