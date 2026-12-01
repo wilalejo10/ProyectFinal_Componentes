@@ -4,7 +4,10 @@ import android.app.Activity
 import android.app.TimePickerDialog
 import android.content.Context
 import android.content.ContextWrapper
+import android.os.Build
 import android.text.format.DateFormat
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +24,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,9 +34,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.example.stylesync.R
 import com.example.stylesync.ui.components.PrimaryButton
 import com.example.stylesync.ui.theme.components.ConfirmDialog
+import android.Manifest
+import android.content.pm.PackageManager
+import com.example.stylesync.notifications.ReminderScheduler
 
 @Composable
 fun SettingsScreen(
@@ -41,6 +49,22 @@ fun SettingsScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        viewModel.onNotificationsChanged(granted)
+    }
+
+    LaunchedEffect(viewModel.notificationsEnabled, viewModel.reminderHour, viewModel.reminderMinute) {
+        val permissionGranted = Build.VERSION.SDK_INT < 33 ||
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+        if (viewModel.notificationsEnabled && permissionGranted) {
+            ReminderScheduler.schedule(context, viewModel.reminderHour, viewModel.reminderMinute)
+        } else {
+            ReminderScheduler.cancel(context)
+        }
+    }
     var showLogoutDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     val time = "%02d:%02d".format(viewModel.reminderHour, viewModel.reminderMinute)
@@ -70,7 +94,18 @@ fun SettingsScreen(
             Text(stringResource(R.string.settings_notifications))
             Switch(
                 checked = viewModel.notificationsEnabled,
-                onCheckedChange = viewModel::onNotificationsChanged
+                onCheckedChange = { enabled ->
+                    if (!enabled) {
+                        viewModel.onNotificationsChanged(false)
+                        ReminderScheduler.cancel(context)
+                    } else if (Build.VERSION.SDK_INT >= 33 &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        viewModel.onNotificationsChanged(true)
+                    }
+                }
             )
         }
 

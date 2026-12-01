@@ -22,7 +22,7 @@ class SessionManager(context: Context) {
         get() = auth.currentUser?.email.orEmpty()
 
     var notificationsEnabled: Boolean
-        get() = prefs.getBoolean(KEY_NOTIF, true)
+        get() = prefs.getBoolean(KEY_NOTIF, false)
         set(value) = prefs.edit().putBoolean(KEY_NOTIF, value).apply()
 
     var reminderHour: Int

@@ -2,8 +2,6 @@
     <string name="app_name">StyleSync</string>
     <string name="splash_tagline">Your wardrobe, in sync</string>
     <string name="generic_error">Something went wrong</string>
-
-    <!-- Actions -->
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_retry">Retry</string>
@@ -16,15 +14,11 @@
     <string name="category_accessory">Accessory</string>
     <string name="report_no_garments_day">No garments assigned</string>
     <string name="palette_animation_label">Palette color animation</string>
-
-    <!-- Bottom navigation / titles -->
     <string name="nav_home">Home</string>
     <string name="nav_closet">Closet</string>
     <string name="nav_plan">Plan</string>
     <string name="nav_reports">Reports</string>
     <string name="nav_settings">Settings</string>
-
-    <!-- Authentication -->
     <string name="auth_login_title">Welcome back</string>
     <string name="auth_register_title">Create your account</string>
     <string name="auth_forgot_title">Recover password</string>
@@ -55,8 +49,6 @@
     <string name="auth_error_provider_disabled">Email/password sign-in is disabled in Firebase. Enable it in Authentication settings.</string>
     <string name="auth_error_network">Connection problem. Check your internet and try again.</string>
     <string name="auth_error_generic">We couldn\'t complete the request. Please try again.</string>
-
-    <!-- Camera / permissions / picker -->
     <string name="camera_title">Camera</string>
     <string name="camera_take_photo">Take photo</string>
     <string name="camera_gallery">Gallery</string>
@@ -68,8 +60,6 @@
     <string name="picker_title">Add a photo</string>
     <string name="picker_camera">Take a photo</string>
     <string name="picker_gallery">Choose from gallery</string>
-
-    <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_account">Account</string>
     <string name="settings_notifications">Notifications</string>
@@ -81,8 +71,6 @@
     <string name="language_spanish">Español</string>
     <string name="settings_logout">Log out</string>
     <string name="settings_logout_confirm">Do you want to log out?</string>
-
-    <!-- Closet / garment form -->
     <string name="closet_add">Add garment</string>
     <string name="closet_empty_title">Your closet is empty</string>
     <string name="closet_empty_message">Add your first garment with a photo.</string>
@@ -96,8 +84,6 @@
     <string name="garment_save">Save garment</string>
     <string name="garment_error_name">Name can\'t be empty</string>
     <string name="garment_error_save">Could not save the garment. Try again.</string>
-
-    <!-- Reports -->
     <string name="report_success">Report saved in Downloads: %1$s</string>
     <string name="report_error">Could not generate the report. Try again.</string>
     <string name="report_open">Open</string>
@@ -110,8 +96,6 @@
     <string name="report_empty_inventory">You have no garments yet. Add some to export the inventory.</string>
     <string name="report_empty_week">No outfits planned this week yet. Plan at least one day first.</string>
     <string name="report_weekly_title">Weekly outfit</string>
-
-    <!-- Garment details and closet states -->
     <string name="detail_category">Category: %1$s</string>
     <string name="detail_color">Color:</string>
     <string name="detail_edit">Edit</string>
@@ -125,4 +109,8 @@
     <string name="closet_filter_empty_message">Try another category or add a new garment.</string>
     <string name="closet_sync_error">Could not sync. Showing saved garments.</string>
     <string name="closet_retry">Retry</string>
+    <string name="daily_reminder_title">StyleSync: your outfit is ready</string>
+    <string name="daily_reminder_message">Your outfit for today is ready. It is time to get dressed!</string>
+    <string name="daily_reminder_channel">Daily outfit reminders</string>
+    <string name="daily_reminder_channel_description">Daily reminders to check your planned outfit.</string>
 </resources>
